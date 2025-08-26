@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MovieAura — Family-Friendly Movie & TV Explorer</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar glass" id="wishlistPanel" aria-label="Wishlist">
+      <h3>Wishlist ★</h3>
+      <div id="wishlistList" class="wishlist-list">No items yet.</div>
+      <button id="clearWishlist" class="btn outline small">Clear Wishlist</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar glass">
+        <div class="brand"><h1>MovieAura</h1></div>
+        <div class="controls">
+          <div class="typeToggle">
+            <button id="typeMovie" class="btn pill active">Movies</button>
+            <button id="typeTV" class="btn pill">TV Shows</button>
+          </div>
+          <div class="searchWrap">
+            <input id="searchInput" placeholder="Search movies, TV shows, dramas..." autocomplete="off">
+            <button id="clearSearch" class="btn icon" title="Clear">✕</button>
+          </div>
+          <div class="filterRow">
+            <select id="genreSelect"><option value="">Genre: Any</option></select>
+            <input id="yearInput" type="number" min="1900" max="2099" placeholder="Year">
+            <select id="sortSelect">
+              <option value="popularity.desc">Sort: Popular</option>
+              <option value="vote_average.desc">Top Rated</option>
+              <option value="primary_release_date.desc">Newest</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero glass" id="hero">
+        <div class="tabs">
+          <button class="tab active" data-tab="now">Now Playing</button>
+          <button class="tab" data-tab="upcoming">Upcoming</button>
+          <button class="tab" data-tab="top">Top Rated</button>
+        </div>
+        <h2>Latest Releases</h2>
+        <div id="heroRow" class="hero-row"></div>
+      </section>
+
+      <section class="content">
+        <div class="resultsHeader glass">
+          <h2 id="resultsTitle">Discover</h2>
+          <div id="resultsMeta">0 results</div>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="sentinel"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content glass">
+      <button id="modalClose" class="btn icon close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="src/app.js" defer></script>
+</body>
+</html>
